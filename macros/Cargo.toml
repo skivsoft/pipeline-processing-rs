@@ -1,0 +1,23 @@
+[package]
+name = "pipeline-processing-macros"
+authors = ["Ķonstantin Mikhailyuk"]
+version = "0.1.0"
+edition = "2021"
+description = "Attribute macros for pipeline-processing"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/skivsoft/pipeline-processing-rs"
+readme = "README.md"
+documentation = "https://docs.rs/pipeline-processing-macros"
+keywords = ["pipeline", "dependency", "workflow"]
+categories = ["development-tools::procedural-macro-helpers"]
+
+[lib]
+proc-macro = true
+
+[dependencies]
+syn = { version = "2", features = ["full"] }
+quote = "1"
+proc-macro2 = "1"
+
+[dev-dependencies]
+trybuild = "1"

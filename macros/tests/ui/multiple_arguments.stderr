@@ -1,0 +1,5 @@
+error: expected one &mut Context argument
+ --> tests/ui/multiple_arguments.rs:4:1
+  |
+4 | fn invalid(_: &mut (), _: &mut ()) {}
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

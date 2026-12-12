@@ -1,0 +1,5 @@
+error: expected one &mut Context argument
+ --> tests/ui/immutable_context.rs:4:15
+  |
+4 | fn invalid(_: &()) {}
+  |               ^^^

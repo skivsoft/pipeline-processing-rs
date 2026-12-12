@@ -1,0 +1,5 @@
+error: step paths cannot have generic arguments
+ --> tests/ui/generic_dependency.rs:3:14
+  |
+3 | #[depends_on(step::<u8>)]
+  |              ^^^^^^^^^^

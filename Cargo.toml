@@ -1,0 +1,23 @@
+[package]
+name = "pipeline-processing"
+authors = ["Ķonstantin Mikhailyuk"]
+version = "0.1.0"
+edition = "2021"
+description = "Dependency-ordered registered processing pipelines"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/skivsoft/pipeline-processing-rs"
+readme = "README.md"
+documentation = "https://docs.rs/pipeline-processing"
+keywords = ["pipeline", "dependency", "workflow"]
+categories = ["development-tools"]
+
+[dependencies]
+inventory = "0.3"
+toposort-scc = "0.5"
+pipeline-processing-macros = { version = "0.1.0", path = "macros" }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["rt", "macros", "time"] }
+
+[workspace]
+members = ["macros"]

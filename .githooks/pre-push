@@ -1,0 +1,32 @@
+#!/bin/sh
+set -eu
+
+if ! git diff --quiet --ignore-submodules=none -- || ! git diff --cached --quiet --ignore-submodules=none --; then
+    echo 'Commit or stash tracked changes before checking push coverage.' >&2
+    exit 1
+fi
+
+mkdir -p target
+report=$(mktemp target/branch-coverage-hook.XXXXXX)
+trap 'rm -f "$report"' EXIT HUP INT TERM
+
+if ! cargo +nightly llvm-cov --workspace --branch --lcov --output-path "$report"; then
+    echo 'Coverage check failed. Ensure tests pass and cargo-llvm-cov and nightly Rust with llvm-tools-preview are installed.' >&2
+    exit 1
+fi
+
+awk -F: '
+    /^BRF:/ { if ($2 !~ /^[0-9]+$/) invalid = 1; found += $2; found_records++ }
+    /^BRH:/ { if ($2 !~ /^[0-9]+$/) invalid = 1; hit += $2; hit_records++ }
+    END {
+        if (invalid || found_records == 0 || found_records != hit_records || found == 0 || hit > found) {
+            print "Coverage report has invalid or missing branch counts; refusing to push." > "/dev/stderr"
+            exit 1
+        }
+        printf "Branch coverage: %d/%d\n", hit, found
+        if (hit != found) {
+            print "Branch coverage must be 100% to push." > "/dev/stderr"
+            exit 1
+        }
+    }
+' "$report"
